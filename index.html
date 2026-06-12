@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Collection (스메그코리아) GEO 개선 활동 계획서</title>
+    <!-- Google Fonts: Outfit & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d11f26; /* 스메그 시그니처 레드 */
+            --primary-light: #ffebec;
+            --secondary-color: #1e293b; /* 딥 차콜 */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #1e1e24;
+            --success-color: #10b981;
+            
+            --font-outfit: 'Outfit', sans-serif;
+            --font-korean: 'Noto Sans KR', sans-serif;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 8px -1px rgba(15, 23, 42, 0.03);
+            --shadow-hover: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Dark Mode Preferences */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0b0f19;
+                --card-bg: #131d30;
+                --text-main: #f1f5f9;
+                --text-muted: #94a3b8;
+                --border-color: #1e293b;
+                --primary-light: #311c1e;
+                --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-korean);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header / Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(209, 31, 38, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            display: inline-block;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Layout Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sticky Sidebar navigation */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .toc-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .toc-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-family: var(--font-outfit);
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 8px;
+        }
+
+        .toc-link {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            font-weight: 400;
+        }
+
+        .toc-link:hover, .toc-link.active {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+            font-weight: 500;
+            transform: translateX(4px);
+        }
+
+        /* Article / Main Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .section-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 24px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 16px;
+            line-height: 1.3;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            .section-title {
+                color: #ffffff;
+            }
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        /* Lists */
+        ul.styled-list, ol.styled-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        ul.styled-list li, ol.styled-list li {
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        /* Code Block Card */
+        .code-container {
+            position: relative;
+            background-color: var(--code-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-header {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-lang {
+            font-family: var(--font-outfit);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #94a3b8;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-outfit);
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        pre {
+            padding: 20px;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        /* Pre block code styling */
+        pre code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #f8f8f2;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        /* 인라인 코드 가독성 개선 */
+        :not(pre) > code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :not(pre) > code {
+                background-color: #3b1b1e;
+                color: #ff8a8f;
+            }
+        }
+
+        /* Before & After Comparison Layout */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        @media (min-width: 992px) {
+            .comparison-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .comparison-card {
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .comp-header {
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comp-header.before {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border-bottom: 1px solid #fee2e2;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .comp-header.before {
+                background-color: #311c1e;
+                color: #f87171;
+                border-bottom: 1px solid #492326;
+            }
+        }
+
+        .comp-header.after {
+            background-color: #f0fdf4;
+            color: #166534;
+            border-bottom: 1px solid #dcfce7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .comp-header.after {
+                background-color: #142a1e;
+                color: #4ade80;
+                border-bottom: 1px solid #163e26;
+            }
+        }
+
+        /* Tables styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .premium-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .premium-table th {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 14px 20px;
+            font-weight: 500;
+        }
+
+        .premium-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .premium-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .premium-table tr:nth-child(even) td {
+            background-color: rgba(0,0,0,0.01);
+        }
+        
+        .priority-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 6px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid #1e293b;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-container">
+            <span class="brand-logo">SMEG Korea</span>
+            <h1 class="hero-title">GEO(생성형 엔진 최적화) 개선 활동 계획서</h1>
+            <p class="hero-subtitle">제이컬렉션의 자체 개발 쇼핑몰 환경 및 콘텐츠 마케팅 체계를 기반으로 수립된 고도화 검색 노출 실행 가이드라인입니다.</p>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="main-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="toc-card">
+                <h2 class="toc-title">목차 (Contents)</h2>
+                <ul class="toc-list">
+                    <li class="toc-item"><a href="#overview" class="toc-link active">1. 개요 및 필요성</a></li>
+                    <li class="toc-item"><a href="#meta-tags" class="toc-link">2. 온페이지 메타 태그 최적화</a></li>
+                    <li class="toc-item"><a href="#schema-markup" class="toc-link">3. JSON-LD 구조화 데이터 명세</a></li>
+                    <li class="toc-item"><a href="#html-improvement" class="toc-link">4. 상세 설명(상품 상세페이지) HTML 개선</a></li>
+                    <li class="toc-item"><a href="#content-strategy" class="toc-link">5. 콘텐츠 마케팅 운영</a></li>
+                    <li class="toc-item"><a href="#action-plan" class="toc-link">6. 실행 일정 및 역할</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Section Cards -->
+        <main class="content-area">
+            
+            <!-- 1. Overview -->
+            <section id="overview" class="section-card">
+                <h2 class="section-title">1. GEO (Generative Engine Optimization) 개요 및 필요성</h2>
+                <p><strong>GEO(생성형 엔진 최적화)</strong>는 ChatGPT Search, Google Gemini, Perplexity, Claude 등 생성형 AI 검색 엔진 및 대화형 챗봇에서 웹사이트의 정보가 정확하게 수집되고, 사용자의 답변 출처로 인용되거나 제품 추천 목록에 우선 노출되도록 하는 최적화 전략입니다.</p>
+                <p>전통적인 키워드 중심의 SEO(검색엔진 최적화)를 넘어, <strong>AI가 정보를 읽기 쉬운 구조(LLM-Friendly)</strong>로 웹사이트를 개선하고 <strong>신뢰할 수 있는 데이터 출처(Authority & Structured Data)</strong>를 제공하는 것이 핵심입니다.</p>
+                <p>본 계획서는 자체 개발 쇼핑몰의 특징을 살려, 프론트엔드 코드 단에서 <strong>글로벌 규격 구조화 데이터(JSON-LD)</strong>를 연동하고, 마케팅팀에서 <strong>질문-답변형 HTML 콘텐츠</strong>를 양산하도록 설계되었습니다.</p>
+            </section>
+
+            <!-- 2. Meta Tags -->
+            <section id="meta-tags" class="section-card">
+                <h2 class="section-title">2. 온페이지 메타 데이터 자동화 규칙</h2>
+                <p>어드민 '상품 공통 정보'에서 관리되는 개별 데이터(상품명, 모델명, 대표 카테고리)를 결합하여 프론트엔드 헤더 영역의 설명(Description) 태그를 동적으로 생성합니다.</p>
+                
+                <div class="table-responsive">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">대상 데이터</th>
+                                <th>자동 조합 규칙 공식</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>메타 키워드 태그</strong></td>
+                                <td>어드민 내 입력된 <code>검색 키워드</code> 필드 데이터를 그대로 쉼표(<code>,</code>) 매핑하여 렌더링</td>
+                            </tr>
+                            <tr>
+                                <td><strong>메타 설명 태그</strong></td>
+                                <td><code>[상품명] ([모델명]) 공식 판매처 제이컬렉션. 스메그 [대표 카테고리 1depth &gt; 2depth] 정품 등록 혜택 및 상세 스펙을 확인하세요.</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. Schema Markup -->
+            <section id="schema-markup" class="section-card">
+                <h2 class="section-title">3. 개발팀 연동용 JSON-LD 구조화 데이터 명세</h2>
+                <p>어드민에 명시된 <strong>ERP 상품코드 OLD(바코드 번호)</strong>는 AI 검색 엔진이 상품의 정체성을 교차 검증하고 타사 가격 및 리뷰 비교 정보와 매칭할 때 활용하는 핵심 식별자입니다. 이를 글로벌 표준 식별자 규격인 <code>gtin13</code> 속성에 매핑합니다.</p>
+                
+                <h3 style="margin-top: 24px; margin-bottom: 12px; font-size: 1.25rem;">A. 연동 대상 데이터베이스 필드 정의</h3>
+                <div class="table-responsive">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>스키마 분류</th>
+                                <th>스키마 속성</th>
+                                <th>권장 매핑 데이터 (DB 필드 또는 어드민 입력값)</th>
+                                <th>필수 여부</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Product (상품상세)</strong></td>
+                                <td><code>gtin13</code></td>
+                                <td>어드민 <strong>'ERP 상품코드 OLD'</strong> (예: 8017709347901)</td>
+                                <td><span class="priority-badge">필수</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>BlogPosting (스메거진)</strong></td>
+                                <td><code>headline</code> / <code>datePublished</code></td>
+                                <td>스메거진 아티클 제목 / 최초 등록일시 (ISO 8601)</td>
+                                <td><span class="priority-badge">필수</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Event (이벤트)</strong></td>
+                                <td><code>startDate</code> / <code>endDate</code></td>
+                                <td>이벤트 시작 일자 / 종료 일자 (YYYY-MM-DD)</td>
+                                <td><span class="priority-badge">필수</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 32px; margin-bottom: 12px; font-size: 1.25rem;">B. 템플릿별 동적 렌더링 코드 가이드</h3>
+                
+                <p style="margin-top: 16px;"><strong>1) 상품 상세페이지용 JSON-LD (product_view.php 등)</strong></p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">PHP / Product Schema</span>
+                        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+                    </div>
+                    <pre><code>&lt;?php
+// PHP로 DB에서 상품 데이터를 가져오는 예시 변수
+$prodName     = $view_data['prod_name'];       // 어드민 '상품명' (예: 휘슬주전자 화이트)
+$prodModel    = $view_data['prod_model'];      // 어드민 '모델명' (예: WKF01WH)
+$prodPrice    = $view_data['prod_price'];      // 어드민 '일반 판매가' (예: 283000)
+$prodCategory = $view_data['cate_name_2depth']; // 어드민 '대표 카테고리' (예: 휘슬주전자)
+$prodBarcode  = $view_data['erp_code_old'];    // 어드민 'ERP 상품코드 OLD' (예: 8017709347901)
+$prodImage    = $view_data['prod_img_url'];    // 상품 대표 이미지 경로
+$prodDesc     = strip_tags($view_data['prod_summary']); // 상품 요약 설명
+?&gt;
+
+&lt;!-- JSON-LD 구조화 데이터 적용 --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "&lt;?php echo addslashes($prodName); ?&gt;",
+  "image": [
+    "https://j-collection.co.kr&lt;?php echo $prodImage; ?&gt;"
+  ],
+  "description": "&lt;?php echo addslashes($prodDesc); ?&gt;",
+  "sku": "&lt;?php echo $prodModel; ?&gt;",
+  "mpn": "&lt;?php echo $prodModel; ?&gt;",
+  "gtin13": "&lt;?php echo $prodBarcode; ?&gt;", // 글로벌 바코드로 매핑
+  "brand": {
+    "@type": "Brand",
+    "name": "SMEG"
+  },
+  "category": "주방용품 &gt; &lt;?php echo $prodCategory; ?&gt;",
+  "offers": {
+    "@type": "Offer",
+    "url": "&lt;?php echo 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?&gt;",
+    "priceCurrency": "KRW",
+    "price": "&lt;?php echo $prodPrice; ?&gt;",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+&lt;/script&gt;</code></pre>
+                </div>
+
+                <p style="margin-top: 24px;"><strong>2) 스메거진 상세페이지용 JSON-LD (smegazine_view.php 등)</strong></p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">PHP / BlogPosting Schema</span>
+                        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+                    </div>
+                    <pre><code>&lt;?php
+// PHP로 DB에서 아티클 데이터를 가져오는 예시 변수
+$articleTitle   = $article_data['title'];       // 아티클 제목
+$articleThumb   = $article_data['thumbnail'];   // 아티클 대표 이미지
+$articleDate    = $article_data['reg_date'];    // 아티클 등록일
+$articleSummary = strip_tags($article_data['summary']); // 아티클 요약
+$articleIsoDate = date('c', strtotime($articleDate));  // ISO 8601 형식 변환
+?&gt;
+
+&lt;!-- JSON-LD 구조화 데이터 적용 --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "&lt;?php echo addslashes($articleTitle); ?&gt;",
+  "image": "https://j-collection.co.kr&lt;?php echo $articleThumb; ?&gt;",
+  "datePublished": "&lt;?php echo $articleIsoDate; ?&gt;",
+  "author": {
+    "@type": "Organization",
+    "name": "SMEG KOREA"
+  },
+  "description": "&lt;?php echo addslashes($articleSummary); ?&gt;"
+}
+&lt;/script&gt;</code></pre>
+                </div>
+
+                <p style="margin-top: 24px;"><strong>3) 이벤트 상세페이지용 JSON-LD (event_view.php 등)</strong></p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">PHP / Event Schema</span>
+                        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+                    </div>
+                    <pre><code>&lt;?php
+// PHP로 DB에서 이벤트 데이터를 가져오는 예시 변수
+$eventTitle = $event_data['title'];      // 이벤트 제목
+$eventStart = $event_data['start_date']; // 이벤트 시작일 (YYYY-MM-DD)
+$eventEnd   = $event_data['end_date'];   // 이벤트 종료일 (YYYY-MM-DD)
+$eventDesc  = strip_tags($event_data['description']); // 이벤트 내용 요약
+$eventUrl   = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+?&gt;
+
+&lt;!-- JSON-LD 구조화 데이터 적용 --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "&lt;?php echo addslashes($eventTitle); ?&gt;",
+  "startDate": "&lt;?php echo $eventStart; ?&gt;",
+  "endDate": "&lt;?php echo $eventEnd; ?&gt;",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "&lt;?php echo $eventUrl; ?&gt;"
+  },
+  "description": "&lt;?php echo addslashes($eventDesc); ?&gt;"
+}
+&lt;/script&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- 4. HTML Improvement -->
+            <section id="html-improvement" class="section-card">
+                <h2 class="section-title">4. 상세 설명(상품 상세페이지) HTML 개선 (Before & After)</h2>
+                <p>상품 상세 설명 에디터에 작성되는 HTML 코드를 시맨틱하게 변경하고, 오기를 수정하며, 자연어 질의응답을 위한 FAQ 텍스트 영역을 추가합니다.</p>
+                
+                <div class="comparison-grid">
+                    
+                    <!-- Before Card -->
+                    <div class="comparison-card">
+                        <div class="comp-header before">
+                            <span>●</span> 개선 전 (Before)
+                        </div>
+                        <div class="code-container" style="border-radius: 0; border: none; margin: 0;">
+                            <pre><code style="font-size: 0.85rem;">&lt;!-- 구조화 되지 않은 제목 --&gt;
+&lt;div class="comp_title"&gt;
+  더 쉽고 부드러운 거품,&lt;br&gt;3세대 우유거품기
+&lt;/div>
+
+&lt;!-- 타 기기 코드(EGF03)가 오기입된 alt 속성 --&gt;
+&lt;img src="/images/.../MFF02_10_pc.jpg" 
+     alt="EGF03 상품 이미지"&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- After Card -->
+                    <div class="comparison-card">
+                        <div class="comp-header after">
+                            <span>●</span> 개선 후 (After)
+                        </div>
+                        <div class="code-container" style="border-radius: 0; border: none; margin: 0;">
+                            <pre><code style="font-size: 0.85rem;">&lt;!-- 1. h2 시맨틱 태그 적용 --&gt;
+&lt;h2 class="comp_title" style="font-size: 2.8rem; font-weight: 600;"&gt;
+  더 쉽고 부드러운 거품, 스메그 3세대 우유거품기 MFF02
+&lt;/h2>
+
+&lt;!-- 2. alt 텍스트 오기 수정 및 정보 구체화 --&gt;
+&lt;img src="/images/.../MFF02_10_pc.jpg" 
+     alt="스메그 3세대 우유거품기 MFF02로 만든 라떼 거품"&gt;</code></pre>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p style="margin-top: 24px;"><strong>3. 자연어 챗봇 연계 FAQ 텍스트 마크업 설계 (상세설명 최하단 추가용)</strong></p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">HTML FAQ Template</span>
+                        <button class="copy-btn" onclick="copyCode(this)">COPY CODE</button>
+                    </div>
+                    <pre><code>&lt;!-- FAQ 영역 --&gt;
+&lt;div class="container_full comp_pro_faq" style="background-color: #f9f9f9; padding: 40px 0; margin-top: 50px;"&gt;
+    &lt;div class="container_fixed"&gt;
+        &lt;h3 style="font-size: 2rem; font-weight: 600; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px;"&gt;스메그 3세대 우유거품기 MFF02 자주 묻는 질문 (FAQ)&lt;/h3&gt;
+        &lt;dl style="margin-bottom: 15px;"&gt;
+            &lt;dt style="font-weight: 600; font-size: 1.2rem; color: #111;"&gt;Q. 스메그 우유거품기(MFF02)는 식기세척기 사용이 가능한가요?&lt;/dt&gt;
+            &lt;dd style="margin: 5px 0 0 15px; color: #555;"&gt;A. 네, 분리 가능한 마그네틱 거품기 링과 전용 뚜껑은 식기세척기를 이용해 편리하고 위생적으로 세척하실 수 있습니다.&lt;/dd&gt;
+        &lt;/dl&gt;
+        &lt;dl style="margin-bottom: 15px;"&gt;
+            &lt;dt style="font-weight: 600; font-size: 1.2rem; color: #111;"&gt;Q. 최소 몇 ml의 우유부터 포밍이 가능한가요?&lt;/dt&gt;
+            &lt;dd style="margin: 5px 0 0 15px; color: #555;"&gt;A. 최소 약 60ml의 소량 우유로도 낭비 없이 1인용 맞춤형 우유 거품을 조리할 수 있습니다.&lt;/dd&gt;
+        &lt;/dl&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- 5. Content Strategy -->
+            <section id="content-strategy" class="section-card">
+                <h2 class="section-title">5. 스메거진 및 이벤트 메뉴 개선 계획</h2>
+                <p>콘텐츠 마케팅팀의 기존 아티클/이벤트 생산 체계에 GEO 작성 규칙을 추가하고 동적 스키마 마크업을 바인딩합니다.</p>
+                
+                <h3 style="margin-top: 20px; margin-bottom: 10px; font-size: 1.25rem;">A. 스메거진 (SMEGazine) 개선</h3>
+                <ul class="styled-list">
+                    <li><strong><code>BlogPosting</code> 스키마 적용</strong>: 개별 아티클마다 <code>headline</code>, <code>image</code>, <code>datePublished</code> 정보가 담긴 JSON-LD를 동적으로 렌더링합니다.</li>
+                    <li><strong>소제목 질문화</strong>: 아티클 작성 시 문맥상 핵심 단락의 소제목을 <code>&lt;h2&gt;</code> 태그와 질문형 문장(예: <em>"Q. 스메그 오븐을 처음 쓸 때 공회전은 왜 필요한가요?"</em>)으로 구성합니다.</li>
+                    <li><strong>상세페이지 앵커 링크 활성화</strong>: 아티클 내부에서 추천하는 기기명이 언급될 시, 텍스트 형태의 링크(Anchor Link)를 심어 크롤러의 데이터 매핑과 구매 전환율을 높입니다.</li>
+                </ul>
+
+                <h3 style="margin-top: 24px; margin-bottom: 10px; font-size: 1.25rem;">B. 이벤트 (Event) 개선</h3>
+                <ul class="styled-list">
+                    <li><strong><code>Event</code> 스키마 적용</strong>: 할인 이벤트 페이지에 <code>startDate</code>, <code>endDate</code>, <code>VirtualLocation</code>을 구조화 데이터로 삽입하여 AI 검색에서 최신 할인 이벤트를 실시간 추출해가도록 유도합니다.</li>
+                    <li><strong>조건 텍스트 중복 기재</strong>: 통 이미지 형태의 이벤트 페이지 하단에 [이벤트 대상 모델명], [할부 혜택 카드사], [기간]을 텍스트 폰트로 기재합니다.</li>
+                </ul>
+            </section>
+
+            <!-- 6. Action Plan -->
+            <section id="action-plan" class="section-card">
+                <h2 class="section-title">6. 실행 일정 및 역할 분담</h2>
+                <p>구축된 인프라를 통해 프론트엔드 개발자 및 콘텐츠 디렉터가 연계하여 신속하게 수행합니다.</p>
+                
+                <div class="table-responsive">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">담당 주체</th>
+                                <th>세부 액션 아이템</th>
+                                <th style="width: 15%;">우선순위</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>시스템 개발팀</strong></td>
+                                <td>어드민의 상품명, 모델명, 카테고리를 활용해 프론트엔드에 <code>meta description</code> 자동 생성 및 <code>Product</code> JSON-LD(바코드 연동) 적용</td>
+                                <td><span class="priority-badge">1순위 (즉시)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>콘텐츠/운영팀</strong></td>
+                                <td>기존 MFF02 등 인기 상품 10종에 대한 상세 설명 에디터 수정 (제목 <code>h2</code>화, <code>alt</code> 오류 정정, FAQ 삽입)</td>
+                                <td><span class="priority-badge">1순위 (즉시)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>시스템 개발팀</strong></td>
+                                <td>스메거진 상세(<code>BlogPosting</code>) 및 이벤트 상세(<code>Event</code>) 스키마 마크업 동적 모듈 적용</td>
+                                <td><strong>2순위 (1-2주)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>콘텐츠 마케팅팀</strong></td>
+                                <td>스메거진 신규 아티클 작성 시 소제목 질문화 및 링크 앵커링 수칙 의무 적용</td>
+                                <td><strong>2순위 (정기)</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="hero-container">
+            <p>Copyright © SMEGKOREA Co., Ltd. All Rights Reserved. & J-Collection.</p>
+        </div>
+    </footer>
+
+    <!-- Copy code to clipboard JS script -->
+    <script>
+        function copyCode(button) {
+            const container = button.closest('.code-container');
+            const codeEl = container.querySelector('code');
+            const textToCopy = codeEl.innerText;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "COPIED!";
+                button.style.color = "var(--success-color)";
+                button.style.borderColor = "var(--success-color)";
+                
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.color = "";
+                    button.style.borderColor = "";
+                }, 2000);
+            }).catch(err => {
+                console.error('복사 실패: ', err);
+            });
+        }
+
+        // Active link highlighting on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
